@@ -26,7 +26,6 @@ from django.utils.text import slugify
 from apps.auths.models import CustomUser as User
 from apps.blog.models import Category, Comment, Post, Tag
 
-
 NEWEST_POSTS_LIMIT = 5
 POSTS_PER_PAGE = 10
 EDIT_THRESHOLD_HOURS = 1

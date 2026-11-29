@@ -1,0 +1,464 @@
+{
+  "info": {
+    "_postman_id": "e0a848b7-fde1-4472-95af-70d23d178d21",
+    "name": "KBTU-DJANGO-FRAMEWORK Blog API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43604621"
+  },
+  "item": [
+    {
+      "name": "auths",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"student3@example.com\",\r\n    \"first_name\": \"Student3\",\r\n    \"last_name\": \"Example3\",\r\n    \"password\": \"StrongPass123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/api/auths/v1/users/register",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "auths",
+                "v1",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"student3@example.com\",\r\n    \"password\": \"StrongPass123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/api/auths/v1/users/login",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "auths",
+                "v1",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"student3@example.com\",\r\n    \"password\": \"StrongPass123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/api/auths/v1/users/login",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "auths",
+                "v1",
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me",
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "content-type": true
+            }
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NTg3NTk0LCJpYXQiOjE3OTU1ODY2OTQsImp0aSI6IjMxMjQwNWFiNTRhOTQ4NGRiOTljNTBiMDkyZGQ4NTE5IiwidXNlcl9pZCI6IjE5NSJ9.xUXtnwaPCqVU5Nsr2zdHMzbtEw8nnIJCNFE4r5pXt48",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-ACCESS-TOKEN",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NTg3NTk0LCJpYXQiOjE3OTU1ODY2OTQsImp0aSI6IjMxMjQwNWFiNTRhOTQ4NGRiOTljNTBiMDkyZGQ4NTE5IiwidXNlcl9pZCI6IjE5NSJ9.xUXtnwaPCqVU5Nsr2zdHMzbtEw8nnIJCNFE4r5pXt48",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"another@example.com\"\r\n\r\n}"
+            },
+            "url": {
+              "raw": "{{HOST}}/api/auths/v1/users/me",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "auths",
+                "v1",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "blog",
+      "item": [
+        {
+          "name": "create post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"test\",\r\n    \"body\": \"body test\",\r\n    \"category\": 55,\r\n    \"tags\": [124, 132],\r\n    \"status\": \"published\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get posts",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get post detailed",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts/1002",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts",
+                "1002"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get post comments",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts/1002/comments",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts",
+                "1002",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts/977",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts",
+                "977"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get tags",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/tags",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "tags"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get categories",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/categories",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create comment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"test\",\r\n    \"body\": \"body test\",\r\n    \"category\": 55,\r\n    \"tags\": [124, 132],\r\n    \"status\": \"published\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc5NTYzLCJpYXQiOjE3OTU5Nzg2NjMsImp0aSI6Ijc4OTdmNjA1NDExYTRkNzViYmIyMzBmNzRlZDA1ZDY0IiwidXNlcl9pZCI6IjE5NSJ9.qQYhR8NCtc4MUucKvsL9sZpzsVQyoOazqeNLuMMe7Zc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"updated test\",\r\n    \"body\": \"body test\",\r\n    \"category\": 55,\r\n    \"tags\": [124, 132],\r\n    \"status\": \"published\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/api/blog/v1/posts/1002",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "api",
+                "blog",
+                "v1",
+                "posts",
+                "1002"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

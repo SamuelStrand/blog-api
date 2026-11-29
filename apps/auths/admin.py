@@ -2,12 +2,13 @@
 from django.contrib import admin
 from django.contrib.auth.admin import (
     GroupAdmin as BaseGroupAdmin,
+)
+from django.contrib.auth.admin import (
     UserAdmin as BaseUserAdmin,
 )
 from django.contrib.auth.models import Group
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest
-
 from unfold.admin import ModelAdmin
 from unfold.contrib.filters.admin import BooleanRadioFilter
 from unfold.decorators import display
@@ -217,4 +218,3 @@ admin.site.unregister(Group)
 class GroupAdmin(BaseGroupAdmin, ModelAdmin):
     """Group model admin with Unfold styling."""
 
-    pass

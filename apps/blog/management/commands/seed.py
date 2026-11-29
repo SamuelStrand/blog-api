@@ -1,8 +1,8 @@
 
+from datetime import timedelta
 from random import choice, randint, random, sample
 from time import perf_counter
 from typing import Any
-from datetime import timedelta
 
 from django.contrib.auth.hashers import make_password
 from django.core.management.base import BaseCommand, CommandError, CommandParser

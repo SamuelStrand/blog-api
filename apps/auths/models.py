@@ -30,7 +30,7 @@ class CustomUserManager(BaseUserManager):
                 message="First name and last name are required"
             )
 
-        new_user: 'CustomUser' = self.model(
+        new_user: CustomUser = self.model(
             email=self.normalize_email(email).lower(),
             first_name=first_name,
             last_name=last_name,
@@ -51,7 +51,7 @@ class CustomUserManager(BaseUserManager):
         """
         Creates Custom User
         """
-        new_user: 'CustomUser' = self.__obtain_user_instance(
+        new_user: CustomUser = self.__obtain_user_instance(
             email=email,
             first_name=first_name,
             last_name=last_name,
@@ -73,7 +73,7 @@ class CustomUserManager(BaseUserManager):
         """
         Creates Super User
         """
-        new_user: 'CustomUser' = self.__obtain_user_instance(
+        new_user: CustomUser = self.__obtain_user_instance(
             email=email,
             first_name=first_name,
             last_name=last_name,

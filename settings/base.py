@@ -1,8 +1,8 @@
 import os
-from django.urls import reverse_lazy, reverse
-from django.utils.translation import gettext_lazy as _
-from settings.conf import * # noqa
 
+from django.urls import reverse, reverse_lazy
+
+from settings.conf import *
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WSGI_APPLICATION = 'settings.wsgi.application'
@@ -19,11 +19,14 @@ DJANGO_AND_THIRD_PARTY_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'rest_framework_simplejwt',
 ]
 
 PROJECT_APPS = [
     "apps.blog.apps.BlogConfig",
     "apps.auths.apps.AuthsConfig",
+    "apps.abstracts.apps.AbstractsConfig",
 ]
 
 INSTALLED_APPS = DJANGO_AND_THIRD_PARTY_APPS + PROJECT_APPS
@@ -239,3 +242,16 @@ UNFOLD = {
         },
     ],
 }
+
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": BLOG_REDIS_URL,
+    },
+}
+
+CELERY_BROKER_URL = BLOG_REDIS_URL
+CELERY_TASK_IGNORE_RESULT = True
+
+DEFAULT_FROM_EMAIL = 'noreply@blog.local'
