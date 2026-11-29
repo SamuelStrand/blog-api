@@ -15,7 +15,6 @@ from apps.auths.models import CustomUser
 from apps.blog.models import Comment, Post
 from apps.blog.queries import QUERIES
 
-
 SAMPLE_ARGUMENTS: dict[int, dict[str, Any]] = {
     7: {"page": 1},
     9: {"domain": "example.com"},
